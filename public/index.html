@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ชำระเงินด้วย พร้อมเพย์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- ฟอนต์แนวน่ารัก: Mali + Kanit -->
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&family=Mali:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#0c0c12;
+      --bg2:#0f0f17;
+      --card:#13131d;
+      --card-2:#171826;
+      --ink:#fefefe;
+      --muted:#c9c7d4;
+      --border:#26263a;
+      --pink:#f9a8d4;   /* pastel pink */
+      --pink2:#f472b6;  /* deeper pastel */
+      --glow:#ffbde6;
+    }
+    *{ box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+    html,body{ margin:0; height:100%; background:
+      radial-gradient(1100px 800px at 85% -10%, rgba(255,182,218,.15) 0%, transparent 55%),
+      radial-gradient(900px 700px at 10% 120%, rgba(255,182,218,.10) 0%, transparent 70%),
+      linear-gradient(180deg, var(--bg), var(--bg2));
+      color:var(--ink);
+      font-family:'Mali','Kanit',system-ui,Segoe UI,Roboto,Arial,sans-serif;
+    }
+
+    /* Cute sparkles background */
+    .sparkles::before{
+      content:""; position:fixed; inset:0; pointer-events:none;
+      background:
+        radial-gradient(3px 3px at 12% 22%, rgba(249,168,212,.9) 40%, transparent 45%),
+        radial-gradient(2px 2px at 80% 12%, rgba(249,168,212,.7) 40%, transparent 45%),
+        radial-gradient(2.5px 2.5px at 60% 78%, rgba(244,114,182,.8) 40%, transparent 45%),
+        radial-gradient(2px 2px at 30% 60%, rgba(249,168,212,.7) 40%, transparent 45%);
+      opacity:.5;
+    }
+
+    .wrap{ min-height:100dvh; padding:18px; display:grid; place-items:center; }
+    .container{
+      width:100%; max-width:760px;
+      background:linear-gradient(180deg, rgba(33,33,52,.72), rgba(20,20,32,.72));
+      border:1px solid var(--border);
+      border-radius:28px;
+      box-shadow:
+        0 20px 60px rgba(0,0,0,.45),
+        0 0 0 1px rgba(255,255,255,.02) inset;
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+      animation: floatIn .35s ease-out;
+    }
+    @keyframes floatIn{ from{ transform: translateY(6px); opacity:.6 } to{ transform:none; opacity:1 } }
+
+    header{
+      position:relative;
+      padding:18px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+      border-bottom:1px solid var(--border);
+      background:linear-gradient(180deg, rgba(255,182,218,.06), transparent 60%);
+    }
+    .title{ font-size:22px; font-weight:700; letter-spacing:.2px }
+    .sub{ color:var(--muted); font-size:12.5px }
+    .brand{
+      font-weight:700; color:#1e1e2b; background:linear-gradient(135deg,var(--pink),var(--pink2));
+      padding:8px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.18);
+      box-shadow: 0 8px 24px rgba(244,114,182,.35), inset 0 1px 0 rgba(255,255,255,.4);
+    }
+
+    .body{ padding:18px; display:grid; gap:16px; background:linear-gradient(180deg, var(--card), var(--card-2)); }
+    .row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width: 640px){ .row{ grid-template-columns:1fr; } }
+
+    label{ font-size:13px; color:#e8e6ef; margin-bottom:6px; display:block; }
+    input[type="number"], input[type="text"]{
+      height:52px; border-radius:16px; border:1px solid var(--border); width:100%;
+      background:#0f1020; color:var(--ink); padding:0 16px; font-size:17px; outline:none;
+      transition:border .2s ease, box-shadow .2s ease, transform .05s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    input:focus{
+      border-color:#3a3a5a;
+      box-shadow: 0 0 0 4px rgba(249,168,212,.18), 0 8px 24px rgba(249,168,212,.10);
+    }
+
+    .btn{
+      --bgBtn: linear-gradient(135deg,var(--pink),var(--pink2));
+      height:52px; border-radius:16px; border:1px solid rgba(255,255,255,.18);
+      background: var(--bgBtn); color:#201a22; font-weight:800; font-size:16px; width:100%;
+      box-shadow: 0 12px 32px rgba(249,168,212,.35), inset 0 1px 0 rgba(255,255,255,.55);
+      cursor:pointer; letter-spacing:.2px;
+      transition: transform .06s ease, filter .15s ease;
+    }
+    .btn:hover{ filter:brightness(1.05) }
+    .btn:active{ transform: translateY(1px) }
+
+    .btn-ghost{
+      --bgBtn: linear-gradient(135deg,#1a1a2b,#18182a);
+      color:#ffdff1; border:1px dashed #3a3140; box-shadow:none;
+      text-shadow:0 0 12px rgba(255,189,230,.2);
+    }
+
+    .toolbar{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    @media (max-width: 640px){ .toolbar{ grid-template-columns:1fr; } }
+
+    .qrbox{
+      display:grid; place-items:center; gap:8px;
+      padding:14px; background:#0b0b15; border:1px dashed #2a2a3e; border-radius:20px; min-height:330px; position:relative;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.02);
+    }
+    canvas.qr{ width:min(320px, 80vw); height:min(320px, 80vw); image-rendering:pixelated; border-radius:16px; }
+    .chip{
+      position:absolute; top:10px; right:10px; font-size:11px; padding:6px 10px; border-radius:999px;
+      border:1px solid #3a2f3a; color:#ffdff1; background:rgba(249,168,212,.12);
+      box-shadow: 0 0 20px rgba(255,189,230,.18);
+    }
+    .muted{ color:var(--muted); font-size:12.5px }
+
+    .status{
+      display:flex; align-items:center; gap:10px; padding:12px 14px;
+      border:1px solid var(--border); border-radius:14px; background:#0f0f1c;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+      font-weight:700;
+    }
+    .badge{
+      font-size:11px; padding:6px 10px; border:1px solid #3a3a5a; border-radius:999px;
+      background:#14142a; color:#d9d7e6;
+    }
+    .ok{ color:#a7f3d0; text-shadow: 0 0 12px rgba(167,243,208,.35) }
+
+    .footnote{ color:#d7cada; font-size:12px; text-align:center; opacity:.8 }
+  </style>
+</head>
+<body class="sparkles">
+  <div class="wrap">
+    <div class="container">
+      <header>
+        <div>
+          <div class="title">ชำระเงินด้วย พร้อมเพย์ ✨</div>
+          <div class="sub">Thai QR · PromptPay (EMV Tag 29) · Cute Pink Theme</div>
+        </div>
+        <div class="brand" id="brandName">AITO</div>
+      </header>
+
+      <div class="body">
+        <div class="row">
+          <div>
+            <label>จำนวนเงิน (บาท)</label>
+            <input type="number" id="amount" inputmode="decimal" placeholder="เช่น 99.00" step="0.01" min="1" />
+          </div>
+          <div>
+            <label>เลขคำสั่งซื้อ (อ้างอิง)</label>
+            <input id="orderId" placeholder="เช่น ORD-2025-0001" />
+          </div>
+        </div>
+
+        <button id="btnGen" class="btn">สร้าง QR พร้อมเพย์ 💗</button>
+
+        <div class="toolbar">
+          <button id="btnCopy" class="btn btn-ghost" title="คัดลอก EMV">คัดลอก EMV</button>
+          <button id="btnDownload" class="btn btn-ghost" title="ดาวน์โหลด QR">ดาวน์โหลด QR</button>
+        </div>
+
+        <div class="qrbox" id="qrBox">
+          <span class="chip" id="chip">รอสร้าง QR</span>
+          <div class="muted">สแกนด้วยแอปธนาคารเพื่อชำระเงิน</div>
+        </div>
+
+        <div class="muted" id="emv" style="word-break: break-all;"></div>
+
+        <div class="status" id="orderStatus" style="display:none">
+          <span class="badge">STATUS</span>
+          <span id="statusText" class="muted">PENDING</span>
+        </div>
+
+        <form id="slipForm" style="display:grid; gap:10px">
+          <div class="muted">แนบสลิปเพื่อตรวจ (เลือกไฟล์จากเครื่อง)</div>
+          <input type="file" id="slip" accept="image/*" />
+          <button type="submit" class="btn">อัปโหลดสลิปเพื่อตรวจ</button>
+          <div class="muted" id="verifyResult"></div>
+        </form>
+
+        <div class="footnote">* ใช้โลโก้ไฟล์ <code>/logo.png</code> จะถูกวางกลาง QR อัตโนมัติ</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== Helpers ======
+    const $ = (s, p=document) => p.querySelector(s);
+    const btnGen = $('#btnGen'), btnCopy = $('#btnCopy'), btnDownload = $('#btnDownload');
+    const box = $('#qrBox'), chip = $('#chip'), emvEl = $('#emv');
+    const statusWrap = $('#orderStatus'), statusText = $('#statusText');
+    const slipInput = $('#slip'), slipForm = $('#slipForm'), vr = $('#verifyResult');
+
+    let currentOrderId = null;
+    let pollTimer = null;
+    let qrCanvas = null;
+
+    // โลโก้คงที่จากเว็บ
+    const logoImage = new Image();
+    logoImage.src = '/logo.png';
+    logoImage.crossOrigin = 'anonymous';
+
+    function startPolling(orderId){
+      if (pollTimer) clearInterval(pollTimer);
+      statusWrap.style.display = 'flex';
+      statusText.textContent = 'PENDING';
+      pollTimer = setInterval(async () => {
+        try{
+          const res = await fetch(`/api/orders/${orderId}/status`);
+          if (res.ok){
+            const data = await res.json();
+            statusText.textContent = data.status;
+            if (data.status === 'PAID'){ clearInterval(pollTimer); statusText.classList.add('ok'); }
+          }
+        }catch(e){}
+      }, 2000);
+    }
+
+    function drawQRWithLogo(qrDataUrl){
+      const sizeCSS = Math.min(320, Math.floor(window.innerWidth * 0.8));
+      const ratio = window.devicePixelRatio || 1;
+      const size = Math.round(sizeCSS * ratio);
+      const logoSize = Math.round(size * 0.22); // ~22% ของ QR
+      const pad = Math.max(6 * ratio, 6);
+      const r = Math.round(12 * ratio);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = size; canvas.height = size;
+      canvas.className = 'qr';
+      canvas.style.width = sizeCSS + 'px';
+      canvas.style.height = sizeCSS + 'px';
+      const ctx = canvas.getContext('2d');
+
+      const qr = new Image();
+      qr.crossOrigin = 'anonymous';
+      qr.src = qrDataUrl;
+
+      qr.onload = () => {
+        ctx.drawImage(qr, 0, 0, size, size);
+
+        // วางโลโก้ตรงกลาง พร้อมพื้นหลังขาวมุมโค้ง (ช่วยให้สแกนง่าย)
+        const x = size/2 - logoSize/2, y = size/2 - logoSize/2;
+        ctx.fillStyle = '#ffffff';
+        roundRect(ctx, x - pad, y - pad, logoSize + pad*2, logoSize + pad*2, r);
+        ctx.fill();
+
+        if (logoImage.complete){
+          ctx.drawImage(logoImage, x, y, logoSize, logoSize);
+          finish();
+        } else {
+          logoImage.onload = () => { ctx.drawImage(logoImage, x, y, logoSize, logoSize); finish(); };
+          logoImage.onerror = finish;
+        }
+
+        function finish(){
+          box.innerHTML = '';
+          box.appendChild(canvas);
+          qrCanvas = canvas;
+          chip.textContent = 'QR พร้อมโลโก้ 💞';
+        }
+      };
+      qr.onerror = () => {
+        box.innerHTML = '<div class="muted">โหลด QR ไม่สำเร็จ</div>';
+        chip.textContent = 'ผิดพลาด';
+      };
+    }
+
+    function roundRect(ctx, x, y, w, h, r){
+      ctx.beginPath();
+      ctx.moveTo(x+r, y);
+      ctx.arcTo(x+w, y, x+w, y+h, r);
+      ctx.arcTo(x+w, y+h, x, y+h, r);
+      ctx.arcTo(x, y+h, x, y, r);
+      ctx.arcTo(x, y, x+w, y, r);
+      ctx.closePath();
+    }
+
+    // ====== Actions ======
+    btnGen.onclick = async () => {
+      const amount = $('#amount').value;
+      const orderId = $('#orderId').value?.trim();
+      if (!orderId){ alert('กรุณากรอกเลขคำสั่งซื้อ'); return; }
+      currentOrderId = orderId;
+
+      chip.textContent = 'กำลังสร้าง…';
+      const url = new URL('/api/qr', window.location.origin);
+      if (amount) url.searchParams.set('amount', amount);
+      url.searchParams.set('orderId', orderId);
+
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data.qrcodeDataUrl){
+        emvEl.textContent = data.emv;
+        drawQRWithLogo(data.qrcodeDataUrl);
+        startPolling(orderId);
+      }else{
+        box.innerHTML = `<div class="muted">สร้าง QR ไม่สำเร็จ: ${data.error || 'unknown error'}</div>`;
+        chip.textContent = 'ผิดพลาด';
+      }
+    };
+
+    btnCopy.onclick = async () => {
+      const t = emvEl.textContent?.trim();
+      if (!t){ alert('ยังไม่มี EMV ให้คัดลอก'); return; }
+      try { await navigator.clipboard.writeText(t); alert('คัดลอก EMV แล้ว ✨'); } catch { alert('คัดลอกไม่สำเร็จ'); }
+    };
+
+    btnDownload.onclick = () => {
+      if (!qrCanvas){ alert('ยังไม่มี QR'); return; }
+      const a = document.createElement('a');
+      a.download = `${currentOrderId || 'qr'}.png`;
+      a.href = qrCanvas.toDataURL('image/png');
+      a.click();
+    };
+
+    // อัปโหลดสลิปเพื่อตรวจ (mock)
+    slipForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentOrderId){ alert('กรุณาสร้าง QR และมีเลขออเดอร์ก่อน'); return; }
+      const f = slipInput.files?.[0];
+      if (!f){ alert('กรุณาเลือกไฟล์สลิป'); return; }
+      const fd = new FormData(); fd.append('slip', f);
+      const res = await fetch(`/api/verify-slip?orderId=${encodeURIComponent(currentOrderId)}`, { method:'POST', body: fd });
+      const data = await res.json();
+      document.getElementById('verifyResult').textContent = JSON.stringify(data);
+    });
+  </script>
+</body>
+</html>
